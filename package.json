@@ -1,0 +1,29 @@
+{
+  "name": "meta-ads-analytics",
+  "version": "1.0.0",
+  "description": "Monorepo para analytics de campanhas Meta Ads",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "cd apps/api && python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000",
+    "dev:web": "cd apps/web && npm run dev",
+    "build": "npm run build:api && npm run build:web",
+    "build:api": "cd apps/api && pip install -r requirements.txt",
+    "build:web": "cd apps/web && npm run build",
+    "test": "npm run test:api && npm run test:web",
+    "test:api": "cd apps/api && pytest",
+    "test:web": "cd apps/web && npm run test",
+    "lint": "npm run lint:api && npm run lint:web",
+    "lint:api": "cd apps/api && ruff check . && ruff format --check .",
+    "lint:web": "cd apps/web && npm run lint",
+    "migrate": "cd apps/api && alembic upgrade head",
+    "seed": "cd apps/api && python scripts/seed_data.py"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
